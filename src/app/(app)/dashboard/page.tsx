@@ -338,7 +338,7 @@ export default function DashboardPage() {
             <CardContent className="space-y-4">
               {d.topCustomers.map((c) => (
                 <div key={c.id} className="flex items-center gap-3">
-                  <PersonAvatar name={c.name} />
+                  <PersonAvatar name={c.company} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-baseline justify-between gap-2">
                       <span className="truncate text-sm font-medium">{c.company}</span>

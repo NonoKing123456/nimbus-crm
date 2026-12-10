@@ -344,7 +344,7 @@ export default function CustomersPage() {
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-3">
                           <PersonAvatar name={c.name} />
-                          <div className="min-w-0">
+                          <div className="max-w-[44vw] min-w-0 sm:max-w-none">
                             <div className="truncate font-medium">{c.name}</div>
                             <div className="text-muted-foreground truncate text-xs">{c.email}</div>
                           </div>
@@ -424,7 +424,7 @@ export default function CustomersPage() {
 
       {/* Detail drawer */}
       <Sheet open={!!viewing} onOpenChange={(o) => !o && setViewId(null)}>
-        <SheetContent className="w-full overflow-y-auto sm:max-w-md">
+        <SheetContent className="overflow-y-auto data-[side=right]:w-full data-[side=right]:sm:max-w-md">
           {viewing && (
             <>
               <SheetHeader className="border-b pb-4">

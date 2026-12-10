@@ -263,7 +263,7 @@ export default function OrdersPage() {
 
       {/* Invoice drawer */}
       <Sheet open={!!viewing} onOpenChange={(o) => !o && setViewId(null)}>
-        <SheetContent className="w-full overflow-y-auto sm:max-w-md">
+        <SheetContent className="overflow-y-auto data-[side=right]:w-full data-[side=right]:sm:max-w-md">
           {viewing && (
             <>
               <SheetHeader className="border-b pb-4">

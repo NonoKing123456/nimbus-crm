@@ -1,9 +1,12 @@
 // Generates deterministic, realistic-looking demo data for the dashboard.
 // Run: node scripts/generate-data.mjs
-import { faker } from "@faker-js/faker";
+import { faker, Faker, en } from "@faker-js/faker";
 import { writeFileSync, mkdirSync } from "node:fs";
 
 faker.seed(20261210);
+// Separate generator for cosmetic fields, so adding them does not reshuffle the core dataset
+const aux = new Faker({ locale: [en] });
+aux.seed(42);
 const NOW = new Date("2026-12-10T09:00:00Z");
 const DAY = 86_400_000;
 
@@ -26,6 +29,39 @@ const products = [
 ];
 const channels = ["Direct", "Organic Search", "Referral", "Paid Ads", "Partners"];
 
+// What each plan's customers actually buy (indexes into `products`, with weights)
+const productsByPlan = {
+  Starter: [[3, 70], [5, 18], [4, 6]],
+  Pro: [[1, 45], [0, 20], [5, 15], [6, 12], [4, 8]],
+  Enterprise: [[2, 45], [6, 25], [4, 15], [5, 15]],
+};
+
+const dialCodes = {
+  "United States": "+1", Canada: "+1", "United Kingdom": "+44", Germany: "+49", Australia: "+61",
+  France: "+33", Netherlands: "+31", Singapore: "+65", Japan: "+81", Brazil: "+55",
+};
+const phoneFor = (country) => {
+  const d = () => aux.string.numeric(1);
+  const code = dialCodes[country];
+  if (code === "+1") return `+1 (${aux.number.int({ min: 201, max: 989 })}) ${aux.string.numeric(3)}-${aux.string.numeric(4)}`;
+  return `${code} ${d()}${aux.string.numeric(2)} ${aux.string.numeric(3)} ${aux.string.numeric(4)}`;
+};
+
+const noteTemplates = [
+  "Renewal due next quarter — schedule a QBR with the finance lead.",
+  "Interested in the API add-on for their internal reporting tool.",
+  "Champion is the Head of Operations. Prefers email over calls.",
+  "Asked about SSO and audit logs; possible upgrade to Enterprise.",
+  "Onboarding completed. Team of {seats} actively using the pipeline view.",
+  "Requested a demo of revenue forecasting for their board meeting.",
+  "Price-sensitive; offered annual billing with a 15% discount.",
+  "Integrating with their Shopify store — follow up on the webhook setup.",
+  "Usage dropped last month. Book a check-in call to re-engage.",
+  "Referred by an existing customer. Evaluating against two competitors.",
+  "Support ticket about CSV imports resolved; customer happy with response time.",
+  "Expanding to a second region in Q2 — expect more seats.",
+];
+
 const iso = (d) => d.toISOString();
 
 const customers = Array.from({ length: 128 }, (_, i) => {
@@ -45,7 +81,7 @@ const customers = Array.from({ length: 128 }, (_, i) => {
     id: `cus_${(1000 + i).toString(36)}${faker.string.alphanumeric(5).toLowerCase()}`,
     name: `${first} ${last}`,
     email: `${first}.${last}@${domain}`.toLowerCase().replace(/[^a-z0-9.@]/g, ""),
-    phone: faker.phone.number({ style: "international" }),
+    phone: (faker.phone.number({ style: "international" }), ""), // keeps the RNG sequence stable
     company,
     country: faker.helpers.arrayElement(countries),
     plan: plan.name,
@@ -57,14 +93,18 @@ const customers = Array.from({ length: 128 }, (_, i) => {
     tags: faker.helpers.arrayElements(["SaaS", "E-commerce", "Fintech", "Healthcare", "Agency", "Education", "Logistics"], { min: 1, max: 2 }),
     createdAt: iso(created),
     lastActiveAt: iso(lastActive),
-    notes: faker.company.catchPhrase() + ".",
+    notes: (faker.company.catchPhrase(), ""),
   };
 });
+
+for (const c of customers) {
+  c.phone = phoneFor(c.country);
+  c.notes = aux.helpers.arrayElement(noteTemplates).replace("{seats}", String(c.seats));
+}
 
 const payingCustomers = customers.filter((c) => c.status !== "lead");
 // Orders are generated day by day with a steadily growing daily volume,
 // which yields a smooth, believable growth curve.
-const productWeights = [10, 26, 4, 22, 8, 16, 14];
 const orderSlots = [];
 for (let daysAgo = 364; daysAgo >= 0; daysAgo--) {
   const expected = 1.3 + 2.4 * (1 - daysAgo / 364);
@@ -73,7 +113,7 @@ for (let daysAgo = 364; daysAgo >= 0; daysAgo--) {
 }
 const orders = orderSlots.map((daysAgo, i) => {
   const c = faker.helpers.arrayElement(payingCustomers);
-  const p = faker.helpers.weightedArrayElement(products.map((value, j) => ({ value, weight: productWeights[j] })));
+  const p = faker.helpers.weightedArrayElement(productsByPlan[c.plan].map(([j, weight]) => ({ value: products[j], weight })));
   const qty = p.price < 200 ? faker.number.int({ min: 1, max: 3 }) : 1;
   const date = new Date(NOW.getTime() - daysAgo * DAY - faker.number.int({ min: 0, max: 32_000 }) * 1000);
   return {

@@ -3,75 +3,75 @@
   "months": [
     {
       "month": "Jan",
-      "revenue": 44410,
-      "expenses": 25337,
-      "newCustomers": 20
+      "revenue": 41733,
+      "expenses": 23071,
+      "newCustomers": 23
     },
     {
       "month": "Feb",
-      "revenue": 44646,
-      "expenses": 22116,
-      "newCustomers": 24
+      "revenue": 43552,
+      "expenses": 26118,
+      "newCustomers": 30
     },
     {
       "month": "Mar",
-      "revenue": 46370,
-      "expenses": 24624,
-      "newCustomers": 38
-    },
-    {
-      "month": "Apr",
-      "revenue": 52952,
-      "expenses": 30887,
+      "revenue": 49814,
+      "expenses": 25081,
       "newCustomers": 31
     },
     {
+      "month": "Apr",
+      "revenue": 50706,
+      "expenses": 25872,
+      "newCustomers": 29
+    },
+    {
       "month": "May",
-      "revenue": 51194,
-      "expenses": 29308,
+      "revenue": 56389,
+      "expenses": 27832,
       "newCustomers": 26
     },
     {
       "month": "Jun",
-      "revenue": 57994,
-      "expenses": 31065,
-      "newCustomers": 44
-    },
-    {
-      "month": "Jul",
-      "revenue": 59252,
-      "expenses": 33515,
-      "newCustomers": 45
-    },
-    {
-      "month": "Aug",
-      "revenue": 70612,
-      "expenses": 37368,
-      "newCustomers": 38
-    },
-    {
-      "month": "Sep",
-      "revenue": 74178,
-      "expenses": 39289,
+      "revenue": 62223,
+      "expenses": 36190,
       "newCustomers": 43
     },
     {
+      "month": "Jul",
+      "revenue": 58397,
+      "expenses": 31782,
+      "newCustomers": 37
+    },
+    {
+      "month": "Aug",
+      "revenue": 65823,
+      "expenses": 35783,
+      "newCustomers": 41
+    },
+    {
+      "month": "Sep",
+      "revenue": 75313,
+      "expenses": 44970,
+      "newCustomers": 49
+    },
+    {
       "month": "Oct",
-      "revenue": 70748,
-      "expenses": 36955,
-      "newCustomers": 42
+      "revenue": 80955,
+      "expenses": 41290,
+      "newCustomers": 38
     },
     {
       "month": "Nov",
-      "revenue": 81482,
-      "expenses": 46498,
-      "newCustomers": 48
+      "revenue": 85324,
+      "expenses": 47941,
+      "newCustomers": 40
     },
     {
       "month": "Dec",
-      "revenue": 84768,
-      "expenses": 45937,
-      "newCustomers": 41
+      "revenue": 84013,
+      "expenses": 49674,
+      "newCustomers": 44
     }
   ],
   "activity": [
@@ -92,8 +92,8 @@
     {
       "type": "payment",
       "text": "paid invoice",
-      "target": "INV-25716",
-      "who": "Rene Barton",
+      "target": "INV-25717",
+      "who": "Ezekiel Sanford",
       "minutesAgo": 51
     },
     {
