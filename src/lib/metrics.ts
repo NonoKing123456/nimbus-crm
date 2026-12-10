@@ -80,14 +80,17 @@ export function computeDashboard(orders: Order[], customers: Customer[], range: 
   const activeSubs = customers.filter((c) => c.status === "active" || c.status === "trial")
   const mrr = activeSubs.reduce((s, c) => s + c.mrr, 0)
 
+  // The dataset starts ~a year ago, so a 12-month "previous period" would be misleading
+  const cmp = (c: number, p: number) => (range === "12m" ? null : pctChange(c, p))
+
   return {
     kpis: {
-      revenue: { value: cur.revenue, change: pctChange(cur.revenue, prev.revenue) },
-      orders: { value: cur.orders, change: pctChange(cur.orders, prev.orders) },
-      newCustomers: { value: newCustomers, change: pctChange(newCustomers, prevNewCustomers) },
+      revenue: { value: cur.revenue, change: cmp(cur.revenue, prev.revenue) },
+      orders: { value: cur.orders, change: cmp(cur.orders, prev.orders) },
+      newCustomers: { value: newCustomers, change: cmp(newCustomers, prevNewCustomers) },
       aov: {
         value: cur.revenue / Math.max(1, cur.paid),
-        change: pctChange(cur.revenue / Math.max(1, cur.paid), prev.revenue / Math.max(1, prev.paid)),
+        change: cmp(cur.revenue / Math.max(1, cur.paid), prev.revenue / Math.max(1, prev.paid)),
       },
     },
     mrr,

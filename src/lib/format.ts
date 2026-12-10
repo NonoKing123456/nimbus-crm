@@ -41,6 +41,7 @@ export function minutesAgoLabel(mins: number) {
 export function initials(name: string) {
   return name
     .split(/\s+/)
+    .filter((w) => /^[A-Za-z]/.test(w))
     .slice(0, 2)
     .map((p) => p[0]?.toUpperCase() ?? "")
     .join("")
