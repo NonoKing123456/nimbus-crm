@@ -175,12 +175,12 @@ export default function OrdersPage() {
 
       <Card className="gap-0 overflow-hidden py-0">
         <div className="flex flex-col gap-3 border-b p-3 lg:flex-row lg:items-center lg:justify-between">
-          <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)}>
-            <TabsList className="max-w-full overflow-x-auto">
+          <Tabs value={tab} onValueChange={(v) => setTab(v as Tab)} className="no-scrollbar max-w-full overflow-x-auto">
+            <TabsList className="group-data-horizontal/tabs:h-9">
               {(["all", "paid", "pending", "refunded", "failed"] as Tab[]).map((t) => (
-                <TabsTrigger key={t} value={t} className="capitalize">
+                <TabsTrigger key={t} value={t} className="gap-1.5 px-2.5 capitalize">
                   {t}
-                  <span className="bg-muted-foreground/10 ml-1 rounded px-1.5 text-[11px] tabular-nums">{counts.c[t]}</span>
+                  <span className="bg-muted-foreground/10 rounded-md px-1.5 py-px text-[11px] leading-4 tabular-nums">{counts.c[t]}</span>
                 </TabsTrigger>
               ))}
             </TabsList>
@@ -230,7 +230,7 @@ export default function OrdersPage() {
                       onClick={() => setViewId(o.id)}
                       className="hover:bg-muted/40 cursor-pointer border-b transition-colors last:border-0"
                     >
-                      <td className="py-3 pl-4 font-mono text-xs font-medium">{o.id}</td>
+                      <td className="py-3 pl-4 font-mono text-xs font-medium whitespace-nowrap">{o.id}</td>
                       <td className="px-3 py-3">
                         <div className="flex items-center gap-2.5">
                           <PersonAvatar name={o.customerName} className="size-7 text-[10px]" />

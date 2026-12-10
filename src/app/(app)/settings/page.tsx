@@ -128,13 +128,15 @@ export default function SettingsPage() {
         }}
         className="gap-6"
       >
-        <TabsList className="max-w-full overflow-x-auto">
-          {TABS.map((t) => (
-            <TabsTrigger key={t} value={t} className="capitalize">
-              {t}
-            </TabsTrigger>
-          ))}
-        </TabsList>
+        <div className="no-scrollbar max-w-full overflow-x-auto">
+          <TabsList>
+            {TABS.map((t) => (
+              <TabsTrigger key={t} value={t} className="px-2.5 capitalize">
+                {t}
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </div>
 
         <TabsContent value="profile">
           <Card className="max-w-3xl">
