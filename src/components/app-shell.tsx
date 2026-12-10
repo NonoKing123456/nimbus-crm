@@ -170,10 +170,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           <button
             onClick={() => setSearchOpen(true)}
-            className="bg-muted/40 text-muted-foreground hover:bg-muted flex h-9 w-full max-w-sm items-center gap-2 rounded-lg border px-3 text-sm transition-colors"
+            className="bg-muted/40 text-muted-foreground hover:bg-muted flex h-9 w-full max-w-sm min-w-0 items-center gap-2 rounded-lg border px-3 text-sm transition-colors"
           >
-            <Search className="size-4" />
-            <span className="flex-1 truncate text-left">Search customers, invoices…</span>
+            <Search className="size-4 shrink-0" />
+            <span className="min-w-0 flex-1 truncate text-left">Search customers, invoices…</span>
             <kbd className="bg-background hidden rounded border px-1.5 py-0.5 font-mono text-[10px] sm:inline">Ctrl K</kbd>
           </button>
 
