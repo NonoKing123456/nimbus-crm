@@ -1,0 +1,121 @@
+{
+  "generatedAt": "2026-12-10T09:00:00.000Z",
+  "months": [
+    {
+      "month": "Jan",
+      "revenue": 44410,
+      "expenses": 25337,
+      "newCustomers": 20
+    },
+    {
+      "month": "Feb",
+      "revenue": 44646,
+      "expenses": 22116,
+      "newCustomers": 24
+    },
+    {
+      "month": "Mar",
+      "revenue": 46370,
+      "expenses": 24624,
+      "newCustomers": 38
+    },
+    {
+      "month": "Apr",
+      "revenue": 52952,
+      "expenses": 30887,
+      "newCustomers": 31
+    },
+    {
+      "month": "May",
+      "revenue": 51194,
+      "expenses": 29308,
+      "newCustomers": 26
+    },
+    {
+      "month": "Jun",
+      "revenue": 57994,
+      "expenses": 31065,
+      "newCustomers": 44
+    },
+    {
+      "month": "Jul",
+      "revenue": 59252,
+      "expenses": 33515,
+      "newCustomers": 45
+    },
+    {
+      "month": "Aug",
+      "revenue": 70612,
+      "expenses": 37368,
+      "newCustomers": 38
+    },
+    {
+      "month": "Sep",
+      "revenue": 74178,
+      "expenses": 39289,
+      "newCustomers": 43
+    },
+    {
+      "month": "Oct",
+      "revenue": 70748,
+      "expenses": 36955,
+      "newCustomers": 42
+    },
+    {
+      "month": "Nov",
+      "revenue": 81482,
+      "expenses": 46498,
+      "newCustomers": 48
+    },
+    {
+      "month": "Dec",
+      "revenue": 84768,
+      "expenses": 45937,
+      "newCustomers": 41
+    }
+  ],
+  "activity": [
+    {
+      "type": "deal",
+      "text": "closed a deal with",
+      "target": "Greenfelder LLC",
+      "who": "Olivia Martin",
+      "minutesAgo": 6
+    },
+    {
+      "type": "signup",
+      "text": "started a Pro trial",
+      "target": "Dare - Wunsch",
+      "who": "Patti Feil",
+      "minutesAgo": 24
+    },
+    {
+      "type": "payment",
+      "text": "paid invoice",
+      "target": "INV-25716",
+      "who": "Rene Barton",
+      "minutesAgo": 51
+    },
+    {
+      "type": "ticket",
+      "text": "opened a support ticket",
+      "target": "#4821 — SSO setup",
+      "who": "Torey O'Hara",
+      "minutesAgo": 95
+    },
+    {
+      "type": "deal",
+      "text": "moved to Negotiation",
+      "target": "Hoeger, Roberts and Powlowski",
+      "who": "Sofia Rossi",
+      "minutesAgo": 180
+    },
+    {
+      "type": "churn",
+      "text": "cancelled subscription",
+      "target": "Kassulke, Wiegand and Hackett",
+      "who": "System",
+      "minutesAgo": 320
+    }
+  ]
+}

@@ -1,36 +1,84 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Nimbus CRM — SaaS Admin Dashboard
 
-## Getting Started
+A modern, responsive CRM & revenue dashboard built with **Next.js, TypeScript, Tailwind CSS and shadcn/ui**.
+It ships with realistic sample data so every screen can be explored instantly — no sign-up required.
 
-First, run the development server:
+> **Live demo:** https://nonoking123456.github.io/nimbus-crm/ · click **“Continue as demo user”** on the sign-in page.
+
+---
+
+## Features
+
+**Dashboard**
+- KPI cards (revenue, orders, new customers, average order value) with period-over-period change
+- Revenue trend chart with previous-period comparison, switchable between 30 days / 90 days / 12 months
+- Sales-by-channel donut chart, top customers, recent orders and an activity timeline
+
+**Customers**
+- Search, status & plan filters, sortable columns and pagination
+- Row selection with bulk delete and one-click **undo**
+- Slide-over detail panel: contact info, health score, notes and invoice history
+- Add / edit form with inline validation
+- Export to CSV
+
+**Orders**
+- Status tabs with live counts, date-range filter, search and sorting
+- Invoice drawer with line items and contextual actions (mark as paid, refund, retry, send reminder)
+- Summary cards for collected / outstanding / refunded / failed amounts
+
+**Settings**
+- Profile, team management (invite, change role, remove), notification preferences, theme and billing
+
+**Polish**
+- Light & dark mode, fully responsive (mobile navigation drawer)
+- Global search palette (**Ctrl / ⌘ + K**) across pages, customers and invoices
+- Loading skeletons, empty states, toasts and confirmation dialogs
+- Data persists in `localStorage`; “Reset demo data” from the user menu
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| UI | Tailwind CSS v4, shadcn/ui (Base UI), lucide-react icons |
+| Charts | Recharts |
+| Data | Seeded mock data generated with Faker (`scripts/generate-data.mjs`) |
+
+The data layer lives in `src/lib/store.tsx` behind a small API (`addCustomer`, `updateCustomer`, `setOrderStatus`, …),
+so it can be swapped for a real REST/GraphQL backend (e.g. Spring Boot, Node, Supabase) without touching the UI.
+
+## Getting started
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Regenerate the sample data:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+node scripts/generate-data.mjs
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Project structure
 
-## Learn More
+```
+src/
+  app/
+    page.tsx                 # Sign-in
+    (app)/layout.tsx         # Authenticated shell (sidebar + top bar)
+    (app)/dashboard/         # Overview & analytics
+    (app)/customers/         # Customer management
+    (app)/orders/            # Orders & invoices
+    (app)/settings/          # Profile, team, notifications, billing
+  components/                # App shell, search palette, shared table pieces, forms
+  components/ui/             # shadcn/ui primitives
+  lib/                       # Store, metrics, formatting helpers, types
+  data/                      # Generated JSON sample data
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Deploy
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+The app builds to a fully static site (`out/`). Every push to `main` is deployed to **GitHub Pages** by
+`.github/workflows/deploy.yml`, which sets `PAGES_BASE_PATH` to the repository name. It also runs on Vercel, Netlify or
+any static host.
